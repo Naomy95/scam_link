@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine?</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: white;
+            margin: 0;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .container {
+            margin-bottom: 30px;
+        }
+        .main-image{
+            width: 800px;
+            height: 300px;
+        }
+        img {
+            max-width: 300px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #d6336c;
+        }
+
+        #buttons {
+            position: relative;
+            height: 200px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            margin-right: 20px;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: red;
+            top: -10px;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Div 1 -->
+    <div class="container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0YyevXtkvXTQI59R7tzY14FkaukPiPkSAlA&s" class="main-image">
+    </div>
+
+    <!-- Div 2 -->
+    <div class="container">
+        <h1>Will you be my Valentine?</h1>
+    </div>
+
+    <!-- Div 3 -->
+    <div class="container" id="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const buttonsDiv = document.getElementById("buttons");
+
+        // No button runs away
+        noBtn.addEventListener("mouseover", () => {
+            const x = Math.random() * (buttonsDiv.offsetWidth - noBtn.offsetWidth);
+            const y = Math.random() * (buttonsDiv.offsetHeight - noBtn.offsetHeight);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        // Confetti generator
+        function throwConfetti() {
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement("div");
+                confetti.classList.add("confetti");
+
+                confetti.style.left = Math.random() * window.innerWidth + "px";
+                confetti.style.backgroundColor =
+                    ["#ff4d6d", "#ffd166", "#4dabf7", "#51cf66"][Math.floor(Math.random() * 4)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Yes button click
+        yesBtn.addEventListener("click", () => {
+            buttonsDiv.innerHTML = `
+                <img src="https://img.freepik.com/free-vector/yay-doodle-word-hand-lettering-typography_53876-172733.jpg?semt=ais_hybrid&w=740&q=80">
+            `;
+            throwConfetti();
+        });
+    </script>
+
+</body>
+</html>
